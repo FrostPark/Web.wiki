@@ -1,4 +1,4 @@
-# Database 명령
+# Database
 
 ### 데이터베이스 백업
 mysqldump --databases ntf -uroot -p > db_backup.sql
@@ -7,14 +7,20 @@ mysqldump --databases ntf -uroot -p > db_backup.sql
 mysqldump -uroot -p ntf > dump.sql
 > 데이터베이스 이름을 다르게 백업할 경우 사용
 
+### 데이터베이스 복원
 mysql -uroot -p hfs < dump.sql
 > 데이터베이스 복원 명령
 
-### 데이터베이스 복원
+# Apache
 
+### 아파치 설정 페이지 위치
+/etc/httpd/conf.d/httpd.conf
+> 도메인 주소와 폴더 접속 권한 설정이 포함되어 있음
 
 ### 아파치 재시작
 service httpd restart
+
+
 
 ### mysql 재시작
 > 끄고 시작해야 함.
@@ -37,5 +43,5 @@ vi /etc/httpd/conf.d/phpMyAdmin.conf
 
 # VI 명령어
 
-I: 삽입
+I: 삽입  
 Q: 종료
