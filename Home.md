@@ -1,3 +1,21 @@
+# 서비스 시작 명령
+
+### FTP
+service vsftpd start
+
+### 아파치 시작
+service httpd start
+
+### mysql 시작
+* /opt/mysql/support-files/mysql.server start
+> 재시작시에는 끄고 시작해야 함.
+* /opt/mysql/support-files/mysql.server stop
+
+### 메일 서버
+/etc/init.d/sendmail start
+service sendmail start
+
+
 # 기본 명령
 
 ### cp 복사
@@ -25,15 +43,9 @@ httpd -V | egrep "(HTTPD\_ROOT|SERVER\_CONFIG\_FILE)"
 /opt/apache/conf/httpd.conf
 > 도메인 주소와 폴더 접속 권한 설정이 포함되어 있음
 
-### 아파치 재시작
-service httpd restart
 
 # Database
 
-### mysql 재시작
-> 끄고 시작해야 함.
-* /opt/mysql/support-files/mysql.server stop
-* /opt/mysql/support-files/mysql.server start
 
 ### 데이터베이스 백업
 mysqldump --databases ntf -uroot -p > db_backup.sql
