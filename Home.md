@@ -29,10 +29,8 @@ cp -v /a /b
 cp -g /a /b
 > 진행상황을 Progress bar로 표현
 
-
-
-
-
+cat /etc/passwd
+> 사용자 폴더 위치 확인
 
 # Apache
 
