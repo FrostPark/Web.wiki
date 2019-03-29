@@ -84,6 +84,8 @@ UPDATE xe_layouts SET url = REPLACE(url, 'notifier.co.kr', 'honeywellfire.co.kr'
 
 ### ini 파일 위치 찾기
 php --ini | grep php.ini
+vi /opt/php/lib/php.ini
+
 
 ### php 설정 파일
 vi /usr/share/phpmyadmin/config.inc.php
