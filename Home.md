@@ -1,7 +1,9 @@
 # 서비스 시작 명령
 
 FTP
-> service vsftpd start
+~~~Apach
+service vsftpd start
+~~~
 
 아파치 시작
 > service httpd start
