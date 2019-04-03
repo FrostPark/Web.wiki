@@ -7,9 +7,7 @@ service vsftpd start
 service httpd start
 
 ### mysql 시작
-* /opt/mysql/support-files/mysql.server start
-> 재시작시에는 끄고 시작해야 함.
-* /opt/mysql/support-files/mysql.server stop
+service mysqld start
 
 ### 메일 서버
 /etc/init.d/sendmail start
@@ -19,18 +17,19 @@ service sendmail start
 # 기본 명령
 
 ### cp 복사
-
 y | cp /a /b
 > over write 명령에 모두 yes 처리
-
 cp -v /a /b
 > 진행상황을 보여주며 복사하기
-
 cp -g /a /b
 > 진행상황을 Progress bar로 표현
-
 cat /etc/passwd
 > 사용자 폴더 위치 확인
+
+### find
+find / -name 폴더명 -type d
+> 폴더 찾기
+
 
 # Apache
 
