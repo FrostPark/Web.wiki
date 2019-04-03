@@ -1,20 +1,10 @@
 # 서비스 시작 명령
-## 웹 서비스 시작
 ~~~
 # service httpd start
-~~~
-## mySql 시작
-~~~
 # service mysqld start
-~~~
-## FTP 시작
-~~~
 # service vsftpd start
-~~~
-## Sendmail 시작
-~~~
-# /etc/init.d/sendmail start
 # service sendmail start
+# /etc/init.d/sendmail start
 ~~~
 
 # Apache
@@ -26,7 +16,7 @@
 ~~~
 
 # Database
-## 백업 및 복원
+### 백업 및 복원
 ~~~sql
 > mysqldump --databases ntf -uroot -p > db_backup.sql
 ~~~
@@ -40,13 +30,13 @@
 ~~~
 > 데이터베이스 복원 명령
 
-## 도메인 변경시 데이터베이스 검색 및 업데이트
-### 외부 페이지 파일 절대 위치 변경
+### 도메인 변경시 데이터베이스 검색 및 업데이트
+외부 페이지 파일 절대 위치 변경
 ~~~sql
 > UPDATE xe_module_extra_vars SET value = REPLACE(value, '/home/ntf/', '/data/hfs/');
 ~~~
 > xe_module_extra_var 테이블에서 vale 컬럼에서 '/home/ntf/'를 검색해서 '/data/hfs/'로 변경하라
-### 본문 내용에서 도메인 주소 변경
+본문 내용에서 도메인 주소 변경
 ~~~sql
 > UPDATE xe_comments SET content = REPLACE(content, 'notifier.co.kr', 'honeywellfire.co.kr');
 > UPDATE xe_document_extra_vars SET value = REPLACE(value, 'notifier.co.kr', 'honeywellfire.co.kr');
@@ -59,7 +49,7 @@
 ~~~
 
 # PHP
-설정파일(php.ini) 파일 위치 찾기
+### 설정파일(php.ini) 파일 위치 찾기
 ~~~
 # php --ini | grep php.ini
 Configuration File (php.ini) Path: /etc
@@ -67,7 +57,7 @@ Loaded Configuration File:         /etc/php.ini
 ~~~
 > post 파일 업로드 용량 설정
 
-phpMyAdmin 설정 파일
+### phpMyAdmin 설정 파일
 ~~~
 # vi /usr/share/phpmyadmin/config.inc.php
 # vi /etc/httpd/conf.d/phpMyAdmin.conf
@@ -77,13 +67,13 @@ phpMyAdmin 설정 파일
 > Allow from All: 모든 접속 허용
 
 # FTP
-사용자 암호, 홈 폴더 위치
+### 사용자 암호, 홈 폴더 위치
 ~~~
 cat /etc/passwd
 ~~~
 
 # 콘솔 기본 명령어
-복사 명령
+복사 명령: [[cp 명령|cp]]
 ~~~
 # cp /a /b
 ~~~
@@ -101,7 +91,7 @@ cp -g /a /b
 ~~~
 > 폴더 하위까지 복사할 때, 강제로 덮어씌우기 명령
 
-### 검색명령 [[find|find]]
+### 파일 및 폴더 검색: [[find 명령|find]]
 ~~~
 find / -name '*.pl'
 ~~~
@@ -120,7 +110,7 @@ find / -name 폴더명 -type d
 # history
 ~~~
 
-### 디스크 용량 [[df 명령어|df]]
+### 디스크 용량: [[df 명령어|df]]
 ~~~
 df -h
 ~~~
