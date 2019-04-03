@@ -1,13 +1,13 @@
 # 서비스 시작 명령
 
-### FTP
-service vsftpd start
+FTP
+> service vsftpd start
 
-### 아파치 시작
-service httpd start
+아파치 시작
+> service httpd start
 
-### mysql 시작
-service mysqld start
+mysql 시작
+> service mysqld start
 
 ### 메일 서버
 /etc/init.d/sendmail start
