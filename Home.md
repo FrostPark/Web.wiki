@@ -1,25 +1,20 @@
 # 서비스 시작 명령
 
-FTP
+Apach, MySql, FTP, SendMail 서비스 시작
 ~~~Apach
+service httpd start
+service mysqld start
 service vsftpd start
-~~~
-
-아파치 시작
-> service httpd start
-
-mysql 시작
-> service mysqld start
-
-### 메일 서버
 /etc/init.d/sendmail start
 service sendmail start
-
+~~~
 
 # 기본 명령
 
-### cp 복사
+cp 복사
+~~~
 y | cp /a /b
+~~~
 > over write 명령에 모두 yes 처리
 cp -v /a /b
 > 진행상황을 보여주며 복사하기
