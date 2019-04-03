@@ -1,41 +1,101 @@
 # 서비스 시작 명령
+## 웹 서비스 시작
+~~~
+# service httpd start
+~~~
+## mySql 시작
+~~~
+# service mysqld start
+~~~
+## FTP 시작
+~~~
+# service vsftpd start
+~~~
+## Sendmail 시작
+~~~
+# /etc/init.d/sendmail start
+# service sendmail start
+~~~
 
-### 웹 서비스 시작
+# Apache
+## 아파치 설정 파일(httpd.conf) 위치 찾기
 ~~~
-service httpd start
-~~~
-### mySql 시작
-~~~
-service mysqld start
-~~~
-### FTP 시작
-~~~
-service vsftpd start
-~~~
-### Sendmail 시작
-~~~
-/etc/init.d/sendmail start
-service sendmail start
+# httpd -V | egrep "(HTTPD\_ROOT|SERVER\_CONFIG\_FILE)"
+ -D HTTPD_ROOT="/etc/httpd"
+ -D SERVER_CONFIG_FILE="conf/httpd.conf"
 ~~~
 
-# 콘솔 명령어
+# Database
+## 백업 및 복원
+~~~sql
+> mysqldump --databases ntf -uroot -p > db_backup.sql
+~~~
+> 데이터베이스 이름까지 같이 백업 (DB 이름을 다르게 복원할 경우 이 명령어를 사용하지 않아야 한다.)
+~~~sql
+> mysqldump -uroot -p ntf > dump.sql
+~~~
+> 데이터베이스 이름을 다르게 백업할 경우 사용
+~~~sql
+> mysql -uroot -p hfs < dump.sql
+~~~
+> 데이터베이스 복원 명령
+
+## 도메인 변경시 데이터베이스 검색 및 업데이트
+### 외부 페이지 파일 절대 위치 변경
+~~~sql
+> UPDATE xe_module_extra_vars SET value = REPLACE(value, '/home/ntf/', '/data/hfs/');
+~~~
+> xe_module_extra_var 테이블에서 vale 컬럼에서 '/home/ntf/'를 검색해서 '/data/hfs/'로 변경하라
+### 본문 내용에서 도메인 주소 변경
+~~~sql
+> UPDATE xe_comments SET content = REPLACE(content, 'notifier.co.kr', 'honeywellfire.co.kr');
+> UPDATE xe_document_extra_vars SET value = REPLACE(value, 'notifier.co.kr', 'honeywellfire.co.kr');
+> UPDATE xe_documents SET content = REPLACE(content, 'notifier.co.kr', 'honeywellfire.co.kr');
+> UPDATE xe_faq_questions SET answer = REPLACE(answer, 'notifier.co.kr', 'honeywellfire.co.kr');
+> UPDATE xe_lang SET value = REPLACE(value, 'notifier.co.kr', 'honeywellfire.co.kr');
+> UPDATE xe_layouts SET extra_vars = REPLACE(extra_vars, 'notifier.co.kr', 'honeywellfire.co.kr');
+> UPDATE xe_member_message SET content = REPLACE(content, 'notifier.co.kr', 'honeywellfire.co.kr');
+> UPDATE xe_layouts SET url = REPLACE(url, 'notifier.co.kr', 'honeywellfire.co.kr');
+~~~
+
+# PHP
+## 설정파일(php.ini) 파일 위치 찾기
+~~~
+# php --ini | grep php.ini
+Configuration File (php.ini) Path: /etc
+Loaded Configuration File:         /etc/php.ini
+~~~
+> post 파일 업로드 용량 설정
+
+## phpMyAdmin 설정 파일
+~~~
+# vi /usr/share/phpmyadmin/config.inc.php
+# vi /etc/httpd/conf.d/phpMyAdmin.conf
+~~~
+> Require all granted: 모든 요청 허용
+> Order Deny,Allow
+> Allow from All: 모든 접속 허용
+
+# FTP
+## 사용자 암호, 홈 폴더 위치
+~~~
+cat /etc/passwd
+~~~
+
+# 콘솔 기본 명령어
 ### 복사 명령
 ~~~
-y | cp /a /b
+# cp /a /b
 ~~~
 > over write 명령에 모두 yes 처리해야 함.
 ~~~
-cp -v /a /b
+# cp -v /a /b
 ~~~
 > 진행상황을 보여주며 복사하기
 ~~~
 cp -g /a /b
 ~~~
 > 진행상황을 Progress bar로 표현
-~~~
-cat /etc/passwd
-~~~
-> 사용자 폴더 위치 확인
 ~~~
 \cp
 ~~~
@@ -55,82 +115,18 @@ find / -name 폴더명 -type d
 ~~~
 > 폴더 찾기
 
-
-# Apache
-
-### 아파치 설정 파일 위치 찾기
+## 과거 명령어 목록
 ~~~
-httpd -V | egrep "(HTTPD\_ROOT|SERVER\_CONFIG\_FILE)"
+# history
 ~~~
-> httpd.conf 파일을 검색하는 명령
-/opt/apache/conf/httpd.conf
-> 도메인 주소와 폴더 접속 권한 설정이 포함되어 있음
 
-
-# Database
-
-
-### 데이터베이스 백업
-mysqldump --databases ntf -uroot -p > db_backup.sql
-> 데이터베이스 이름까지 같이 백업 (DB 이름을 다르게 복원할 경우 이 명령어를 사용하지 않아야 한다.)
-
-mysqldump -uroot -p ntf > dump.sql
-> 데이터베이스 이름을 다르게 백업할 경우 사용
-
-### 데이터베이스 복원
-mysql -uroot -p hfs < dump.sql
-> 데이터베이스 복원 명령
-
-### 도메인 변경시 내용 변경
-외부 페이지 파일 절대 위치 변경
-UPDATE xe_module_extra_vars SET value = REPLACE(value, '/home/ntf/', '/data/hfs/');
-> xe_module_extra_var 테이블에서 vale 컬럼에서 '/home/ntf/'를 검색해서 '/data/hfs/'로 변경하라
-본문 내용에서 도메인 주소 변경
-UPDATE xe_comments SET content = REPLACE(content, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-UPDATE xe_document_extra_vars SET value = REPLACE(value, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-UPDATE xe_documents SET content = REPLACE(content, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-UPDATE xe_faq_questions SET answer = REPLACE(answer, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-UPDATE xe_lang SET value = REPLACE(value, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-UPDATE xe_layouts SET extra_vars = REPLACE(extra_vars, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-UPDATE xe_member_message SET content = REPLACE(content, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-UPDATE xe_layouts SET url = REPLACE(url, 'notifier.co.kr', 'honeywellfire.co.kr');
-
-
-
-
-# PHP
-
-### ini 파일 위치 찾기
-php --ini | grep php.ini
-> 현재 사용중인 php.ini 파일 위치 찾기
-vi /etc/php.ini
-> post 파일 업로드 크기
-
-### phpMyAdmin 설정 파일
-vi /usr/share/phpmyadmin/config.inc.php
-
-### phpMyAdmin 설정 페이지
-vi /etc/httpd/conf.d/phpMyAdmin.conf
-> Require all granted: 모든 요청 허용
-> Order Deny,Allow
-> Allow from All: 모든 접속 허용
-
-### 과거 명령어 목록
-history
-
-### 용량
+## 디스크 용량 [[df 명령어|df]]
+~~~
 df -h
+~~~
 > 사람(human)이 인지하기 쉽도록 표현
 
 # VI 명령어
-
 i: 삽입  
 q: 종료
 wq: 저장하고 종료
