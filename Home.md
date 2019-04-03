@@ -1,11 +1,12 @@
 # 서비스 시작 명령
-
-Apach, MySql, FTP, SendMail 서비스 시작
 ~~~Apach
+# 웹 서비스 시작
 service httpd start
-# http 서비스 시작
+# mySql 시작
 service mysqld start
+# FTP 시작
 service vsftpd start
+# Sendmail 시작
 /etc/init.d/sendmail start
 service sendmail start
 ~~~
@@ -16,14 +17,22 @@ cp 복사
 ~~~
 y | cp /a /b
 ~~~
-> over write 명령에 모두 yes 처리
+> over write 명령에 모두 yes 처리해야 함.
+~~~
 cp -v /a /b
+~~~
 > 진행상황을 보여주며 복사하기
+~~~
 cp -g /a /b
+~~~
 > 진행상황을 Progress bar로 표현
+~~~
 cat /etc/passwd
+~~~
 > 사용자 폴더 위치 확인
+~~~
 \cp
+~~~
 > 폴더 하위까지 복사할 때, 강제로 덮어씌우기 명령
 
 ### find
