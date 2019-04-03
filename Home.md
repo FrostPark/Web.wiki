@@ -25,8 +25,14 @@ cp -g /a /b
 > 진행상황을 Progress bar로 표현
 cat /etc/passwd
 > 사용자 폴더 위치 확인
+\cp
+> 폴더 하위까지 복사할 때, 강제로 덮어씌우기 명령
 
 ### find
+find -name '*.pl'
+> 루트부터 확장자명이 pl인 파일 검색 
+find / -name '.bash*' -ls
+> 파일 확장자 명이 bash로 시작하는 파일 검색, 검색 결과는 ls로 표기
 find / -name 폴더명 -type d
 > 폴더 찾기
 
@@ -83,17 +89,18 @@ UPDATE xe_layouts SET url = REPLACE(url, 'notifier.co.kr', 'honeywellfire.co.kr'
 
 ### ini 파일 위치 찾기
 php --ini | grep php.ini
-vi /opt/php/lib/php.ini
+> 현재 사용중인 php.ini 파일 위치 찾기
+vi /etc/php.ini
+> post 파일 업로드 크기
 
-
-### php 설정 파일
+### phpMyAdmin 설정 파일
 vi /usr/share/phpmyadmin/config.inc.php
 
 ### phpMyAdmin 설정 페이지
 vi /etc/httpd/conf.d/phpMyAdmin.conf
-* Require all granted: 모든 요청 허용
-* Order Deny,Allow: 모든 접속 허용
-* Allow from All
+> Require all granted: 모든 요청 허용
+> Order Deny,Allow
+> Allow from All: 모든 접속 허용
 
 ### 과거 명령어 목록
 history
@@ -107,4 +114,5 @@ df -h
 i: 삽입  
 q: 종료
 wq: 저장하고 종료
+q!: 저장하지 않고 종료
 set number: 행중 표시
