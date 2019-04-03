@@ -59,7 +59,7 @@
 ~~~
 
 # PHP
-## 설정파일(php.ini) 파일 위치 찾기
+설정파일(php.ini) 파일 위치 찾기
 ~~~
 # php --ini | grep php.ini
 Configuration File (php.ini) Path: /etc
@@ -67,7 +67,7 @@ Loaded Configuration File:         /etc/php.ini
 ~~~
 > post 파일 업로드 용량 설정
 
-## phpMyAdmin 설정 파일
+phpMyAdmin 설정 파일
 ~~~
 # vi /usr/share/phpmyadmin/config.inc.php
 # vi /etc/httpd/conf.d/phpMyAdmin.conf
@@ -77,13 +77,13 @@ Loaded Configuration File:         /etc/php.ini
 > Allow from All: 모든 접속 허용
 
 # FTP
-## 사용자 암호, 홈 폴더 위치
+사용자 암호, 홈 폴더 위치
 ~~~
 cat /etc/passwd
 ~~~
 
 # 콘솔 기본 명령어
-### 복사 명령
+복사 명령
 ~~~
 # cp /a /b
 ~~~
@@ -101,9 +101,10 @@ cp -g /a /b
 ~~~
 > 폴더 하위까지 복사할 때, 강제로 덮어씌우기 명령
 
-### find
+검색명령 [[find|find]]
+파일 검색
 ~~~
-find -name '*.pl'
+find / -name '*.pl'
 ~~~
 > 루트부터 확장자명이 pl인 파일 검색 
 ~~~
@@ -115,20 +116,23 @@ find / -name 폴더명 -type d
 ~~~
 > 폴더 찾기
 
-## 과거 명령어 목록
+과거 명령어 목록
 ~~~
 # history
 ~~~
 
-## 디스크 용량 [[df 명령어|df]]
+디스크 용량 [[df 명령어|df]]
 ~~~
 df -h
 ~~~
 > 사람(human)이 인지하기 쉽도록 표현
 
 # VI 명령어
-i: 삽입  
-q: 종료
-wq: 저장하고 종료
-q!: 저장하지 않고 종료
-set number: 행중 표시
+* i: 입력모드 시작
+* ESC: 입력모드 종료
+* q: 종료
+* q!: 강제 종료 (저장하지 않음)
+* wq: 저장하고 종료
+* set number: 행 번호 표시
+* /: 내용 검색
+* u: 이전명령 취소 (undo)
