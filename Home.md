@@ -3,6 +3,7 @@
 Apach, MySql, FTP, SendMail 서비스 시작
 ~~~Apach
 service httpd start
+# http 서비스 시작
 service mysqld start
 service vsftpd start
 /etc/init.d/sendmail start
