@@ -1,19 +1,25 @@
 # 서비스 시작 명령
-~~~Apach
-# 웹 서비스 시작
+
+### 웹 서비스 시작
+~~~
 service httpd start
-# mySql 시작
+~~~
+### mySql 시작
+~~~
 service mysqld start
-# FTP 시작
+~~~
+### FTP 시작
+~~~
 service vsftpd start
-# Sendmail 시작
+~~~
+### Sendmail 시작
+~~~
 /etc/init.d/sendmail start
 service sendmail start
 ~~~
 
-# 기본 명령
-
-###cp 복사
+# 콘솔 명령어
+### 복사 명령
 ~~~
 y | cp /a /b
 ~~~
@@ -53,9 +59,10 @@ find / -name 폴더명 -type d
 # Apache
 
 ### 아파치 설정 파일 위치 찾기
+~~~
 httpd -V | egrep "(HTTPD\_ROOT|SERVER\_CONFIG\_FILE)"
-
-### 아파치 설정 파일
+~~~
+> httpd.conf 파일을 검색하는 명령
 /opt/apache/conf/httpd.conf
 > 도메인 주소와 폴더 접속 권한 설정이 포함되어 있음
 
