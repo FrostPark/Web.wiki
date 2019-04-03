@@ -13,7 +13,7 @@ service sendmail start
 
 # 기본 명령
 
-cp 복사
+###cp 복사
 ~~~
 y | cp /a /b
 ~~~
@@ -36,7 +36,7 @@ cat /etc/passwd
 > 폴더 하위까지 복사할 때, 강제로 덮어씌우기 명령
 
 ### find
-find -name '*.pl'
+~~~find -name '*.pl'~~~
 > 루트부터 확장자명이 pl인 파일 검색 
 find / -name '.bash*' -ls
 > 파일 확장자 명이 bash로 시작하는 파일 검색, 검색 결과는 ls로 표기
