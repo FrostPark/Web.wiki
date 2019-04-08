@@ -15,7 +15,11 @@
  -D SERVER_CONFIG_FILE="conf/httpd.conf"
 ~~~
 
-# Database
+# SQL
+### SQL 버전
+~~~
+# mysql --version
+~~~
 ### 백업 및 복원
 ~~~sql
 > mysqldump --databases ntf -uroot -p > db_backup.sql
