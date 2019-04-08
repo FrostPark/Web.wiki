@@ -49,6 +49,11 @@
 ~~~
 
 # PHP
+### php 버전 확인
+~~~
+# php-v
+~~~
+
 ### 설정파일(php.ini) 파일 위치 찾기
 ~~~
 # php --ini | grep php.ini
